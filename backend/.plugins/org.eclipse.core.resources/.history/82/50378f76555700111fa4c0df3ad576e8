@@ -1,0 +1,129 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: GATEWAY-SERVICE
+
+  cloud:
+    gateway:
+      routes:
+        # Customer Service
+        - id: customer-service
+          uri: lb://CUSTOMERSERVICE
+          predicates:
+            - Path=/customers/**
+          filters:
+            - StripPrefix=1
+
+        # Product Service
+        - id: product-service
+          uri: lb://PRODUCTSERVICE
+          predicates:
+            - Path=/products/**
+          filters:
+            - StripPrefix=1
+
+        # Sweet Item Service
+        - id: sweetitem-service
+          uri: lb://SWEETITEMSERVICE
+          predicates:
+            - Path=/items/**
+          filters:
+            - StripPrefix=1
+
+        # Cart Service
+        - id: cart-service
+          uri: lb://CARTSERVICE
+          predicates:
+            - Path=/cart/**
+          filters:
+            - StripPrefix=1
+
+        # Sweet Order Service
+        - id: sweetorder-service
+          uri: lb://SWEETORDERSERVICE
+          predicates:
+            - Path=/orders/**
+          filters:
+            - StripPrefix=1
+
+        # Order Bill Service
+        - id: orderbill-service
+          uri: lb://ORDERBILLSERVICE
+          predicates:
+            - Path=/orderbill/**
+          filters:
+            - StripPrefix=1
+
+        # Auth Service
+        - id: auth-service
+          uri: lb://AUTHSERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=1
+
+        # Category Service
+        - id: category-service
+          uri: lb://CATEGORYSERVICE
+          predicates:
+            - Path=/category/**
+          filters:
+            - StripPrefix=1
+
+        # Payment Service
+        - id: payment-service
+          uri: lb://PAYMENTSERVICE
+          predicates:
+            - Path=/payment/**
+          filters:
+            - StripPrefix=1
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+# ✅ Swagger Aggregation (this is what makes Swagger UI work in Gateway!)
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    urls:
+      - name: customer-service
+        url: /customers/v3/api-docs
+      - name: product-service
+        url: /products/v3/api-docs
+      - name: sweetitem-service
+        url: /items/v3/api-docs
+      - name: cart-service
+        url: /cart/v3/api-docs
+      - name: sweetorder-service
+        url: /orders/v3/api-docs
+      - name: orderbill-service
+        url: /orderbill/v3/api-docs
+      - name: auth-service
+        url: /auth/v3/api-docs
+      - name: category-service
+        url: /category/v3/api-docs
+      - name: payment-service
+        url: /payment/v3/api-docs
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG

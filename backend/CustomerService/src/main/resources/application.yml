@@ -1,0 +1,48 @@
+
+server:
+  port: 8082
+
+spring:
+  application:
+    name: CUSTOMERSERVICE
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/project_customer_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  cache:
+    type: redis               # Enable Redis caching
+    redis:
+      time-to-live: 600000    # 10 minutes (TTL)
+      cache-null-values: false
+      key-prefix: customerservice
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # password: your_redis_password (leave blank if none)
+      timeout: 2000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,caches
+  health :
+    redis :
+      enabled : false
+  endpoint:

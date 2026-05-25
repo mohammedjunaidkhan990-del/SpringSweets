@@ -1547,3 +1547,5 @@ org.eclipse.core.runtime.CoreException: Could not resolve artifact org.webjars:s
 2026-05-25 11:35:26,209 [Worker-30: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 2 resources from src\main\resources to target\classes
 2026-05-25 11:35:26,351 [Worker-30: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - Copying 4 resources from src\main\resources to target\classes
 2026-05-25 11:35:26,487 [Worker-30: Building] INFO  o.a.m.s.f.DefaultMavenResourcesFiltering - skip non existing resourceDirectory D:\All_projects\final_projectbackend_update_f\final_project_update\ProductService\src\test\resources
+2026-05-25 12:00:58,735 [Stop Help Server] INFO  org.eclipse.jetty.server.Server - Stopped oejs.Server@2f318ad0{STOPPING}[12.0.16,sto=0]
+2026-05-25 12:00:59,055 [Stop Help Server] INFO  o.e.jetty.server.AbstractConnector - Stopped ServerConnector@59250535{HTTP/1.1, (http/1.1)}{127.0.0.1:0}

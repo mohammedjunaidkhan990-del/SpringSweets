@@ -1,0 +1,28 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: AUTHSERVICE
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/project_auth_db
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+email:
+  username: #YOUR_EMAIL_ADDRESS
+  password: #YOUR_PASSWORD
+
